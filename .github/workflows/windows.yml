@@ -2,6 +2,8 @@ name: Windows build
 
 on:
   push:
+    branches: ['**']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
 
@@ -46,3 +48,28 @@ jobs:
           path: rs7-tool/dist/RS7-Helper.exe
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    needs: windows
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download the tested Windows build
+        run: gh run download "$GITHUB_RUN_ID" --name RS7-Helper-Windows
+      - name: Publish Windows executable
+        run: |
+          test -s RS7-Helper.exe
+          gh release create "$GITHUB_REF_NAME" RS7-Helper.exe \
+            --verify-tag --title "RS7 助手 $GITHUB_REF_NAME" \
+            --notes "下载下方的 RS7-Helper.exe，适用于 Windows x64。程序未签名。
+
+          已在 ATK RS7 V3 Ultra（固件 V2.11）上实测。RS7 V2 和 RS6 系列为实验性支持，尚未实机验证。首次修改前请先备份。
+
+          [使用指南](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/doc/使用指南.md)"

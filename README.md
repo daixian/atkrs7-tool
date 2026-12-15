@@ -4,7 +4,7 @@
 
 目前仅在 **ATK RS7 V3 Ultra** 上完成实机验证。也可尝试连接 **RS7 V2** 和 **RS6 系列**。[ATK HUB 3.2.36 源码](https://bpcdn.atkgear.com/hub-v3/production/3.2.36/static/useDevice-DCF5R_1-.js)显示，[设备识别表中的型号](./doc/设备识别.md)共用 `ai` 控制器，休眠时间和快捷指令的读写命令相同。RS7 V2 和 RS6 系列的存储容量、长时间休眠和超过 16 个动作的快捷指令尚未实测。
 
-**[打开使用指南](./doc/使用指南.md)** · [设备通信代码](./rs7-tool/keyboard_rs7.py) · [自动化测试](./rs7-tool/test_rs7.py) · [MIT 许可证](./LICENSE)
+**[下载 Windows x64 版](https://github.com/daixian/atkrs7-tool/releases/latest/download/RS7-Helper.exe)** · [使用指南](./doc/使用指南.md) · [设备通信代码](./rs7-tool/keyboard_rs7.py) · [自动化测试](./rs7-tool/test_rs7.py) · [MIT 许可证](./LICENSE)
 
 ## 为什么能设置网页上没有的值？
 
