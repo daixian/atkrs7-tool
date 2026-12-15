@@ -1,0 +1,48 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rs7-windows-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Check documentation and private file exclusions
+        shell: pwsh
+        run: |
+          git ls-files --error-unmatch README.md doc/使用指南.md LICENSE
+          if ($LASTEXITCODE -ne 0) { throw 'Missing project documentation' }
+          foreach ($file in @('private.rs7', 'rs7-tool/private.rs7', 'rs7-tool/.venv/pyvenv.cfg', 'rs7-tool/dist/RS7-Helper.exe')) {
+            git check-ignore -q -- $file
+            if ($LASTEXITCODE -ne 0) { throw "Expected ignored path $file" }
+          }
+      - name: Run simulated keyboard tests and build Windows executable
+        shell: cmd
+        run: rs7-tool\build.cmd
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: RS7-Helper-Windows
+          path: rs7-tool/dist/RS7-Helper.exe
+          if-no-files-found: error
+          retention-days: 14

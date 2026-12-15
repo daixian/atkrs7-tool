@@ -1,0 +1,52 @@
+# Keep local experiments and private data out of the public workspace.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/doc/
+!/.github/
+!/rs7-tool/
+
+# Only publish the reviewed documentation and program files.
+/doc/*
+!/doc/使用指南.md
+!/doc/设备识别.md
+/rs7-tool/*
+!/rs7-tool/README.md
+!/rs7-tool/app.py
+!/rs7-tool/editor.py
+!/rs7-tool/keyboard_rs7.py
+!/rs7-tool/test_rs7.py
+!/rs7-tool/requirements.txt
+!/rs7-tool/build.cmd
+
+# Keyboard backups, private configuration and credentials at any depth.
+*.rs7
+*.bak
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python, local editors and packaged applications.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+build/
+dist/
+*.spec
+*.exe
+*.zip
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
